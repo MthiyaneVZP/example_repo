@@ -1,0 +1,11 @@
+Country,Code,Product,Cost,Quantity
+South Africa,SKU001,Nike Air Max,1500.00,20
+USA,SKU002,Adidas Superstar,1200.00,15
+UK,SKU003,Converse Chuck Taylor,800.00,30
+China,SKU004,Puma RS-X,1100.00,10
+Germany,SKU005,New Balance 574,950.00,25
+France,SKU006,Reebok Classic,700.00,5
+Japan,SKU007,Asics Gel-Kayano,1800.00,12
+Italy,SKU008,FilA Disu,650.00,18
+Australia,SKU009,Under Armour Charged,1300.00,8
+Canada,SKU010,Vans Old Skool,750.00,35

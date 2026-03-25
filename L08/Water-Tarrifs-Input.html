@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Water Tariffs – Customer Input</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #e8f4fd;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      max-width: 560px;
+      width: 100%;
+      padding: 2.5rem 2rem;
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .card-header h1 {
+      font-size: 1.6rem;
+      color: #1565c0;
+    }
+
+    .card-header p {
+      color: #607d8b;
+      font-size: 0.9rem;
+      margin-top: 0.4rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #37474f;
+      margin-bottom: 0.4rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      border: 1.5px solid #b0bec5;
+      border-radius: 7px;
+      font-size: 0.95rem;
+      color: #263238;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #f9fbfc;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #1565c0;
+      box-shadow: 0 0 0 3px rgba(21,101,192,0.12);
+      background: #fff;
+    }
+
+    .row {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .row .form-group {
+      flex: 1;
+    }
+
+    .section-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #1565c0;
+      border-bottom: 1.5px solid #bbdefb;
+      padding-bottom: 0.4rem;
+      margin-bottom: 1rem;
+      margin-top: 1.6rem;
+    }
+
+    .meter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 0.85rem;
+      margin-top: 2rem;
+      background: #1565c0;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button[type="submit"]:hover {
+      background: #0d47a1;
+    }
+
+    #confirmation {
+      display: none;
+      text-align: center;
+      padding: 1.2rem;
+      background: #e8f5e9;
+      border-radius: 8px;
+      color: #2e7d32;
+      font-weight: 600;
+      margin-top: 1.2rem;
+    }
+
+    /* Indigent radio group */
+    .radio-group {
+      display: flex;
+      gap: 2rem;
+      margin-top: 0.3rem;
+    }
+    .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 400;
+      font-size: 0.95rem;
+      color: #263238;
+      cursor: pointer;
+    }
+
+    /* Bill results panel */
+    #billResult {
+      display: none;
+      margin-top: 1.5rem;
+      border: 1.5px solid #bbdefb;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    #billResult h2 {
+      background: #1565c0;
+      color: #fff;
+      padding: 0.7rem 1rem;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+    }
+    #billResult table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    #billResult th {
+      background: #e3f2fd;
+      color: #1565c0;
+      text-align: left;
+      padding: 0.5rem 0.8rem;
+    }
+    #billResult td {
+      padding: 0.48rem 0.8rem;
+      border-top: 1px solid #e0e0e0;
+      color: #37474f;
+    }
+    #billResult tr.free td { color: #388e3c; font-style: italic; }
+    #billResult .total-row td {
+      font-weight: 700;
+      background: #e8f5e9;
+      color: #2e7d32;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-header">
+      <h1>💧 Water Tariffs</h1>
+      <p>Please complete all fields below to submit your meter readings.</p>
+    </div>
+
+    <form id="waterForm" novalidate>
+
+      <!-- Personal Details -->
+      <div class="section-title">Personal Details</div>
+
+      <div class="row">
+        <div class="form-group">
+          <label for="firstName">First Name *</label>
+          <input type="text" id="firstName" name="firstName"
+                 placeholder="e.g. John" required autocomplete="given-name"/>
+        </div>
+        <div class="form-group">
+          <label for="surname">Surname *</label>
+          <input type="text" id="surname" name="surname"
+                 placeholder="e.g. Doe" required autocomplete="family-name"/>
+        </div>
+      </div>
+
+      <!-- Contact Details -->
+      <div class="section-title">Contact Details</div>
+
+      <div class="form-group">
+        <label for="address">Physical Address *</label>
+        <input type="text" id="address" name="address"
+               placeholder="e.g. 12 Main Street, Cape Town, 8001"
+               required autocomplete="street-address"/>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" name="phone"
+                 placeholder="e.g. 0821234567"
+                 pattern="[0-9\+\-\s]{7,15}" required autocomplete="tel"/>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email"
+                 placeholder="e.g. john@example.com"
+                 required autocomplete="email"/>
+        </div>
+      </div>
+
+      <!-- Meter Readings -->
+      <div class="section-title">Meter Readings</div>
+
+      <div class="meter-grid">
+        <div class="form-group">
+          <label for="currentReading">Current Reading (kL) *</label>
+          <input type="number" id="currentReading" name="currentReading"
+                 placeholder="e.g. 1250" min="0" step="0.001" required/>
+        </div>
+        <div class="form-group">
+          <label for="previousReading">Previous Reading (kL) *</label>
+          <input type="number" id="previousReading" name="previousReading"
+                 placeholder="e.g. 1230" min="0" step="0.001" required/>
+        </div>
+        <div class="form-group">
+          <label for="meterNumber">Meter Number *</label>
+          <input type="text" id="meterNumber" name="meterNumber"
+                 placeholder="e.g. WM-00123" required/>
+        </div>
+        <div class="form-group">
+          <label for="readingDate">Reading Date *</label>
+          <input type="date" id="readingDate" name="readingDate" required/>
+        </div>
+      </div>
+
+      <!-- Indigent Status -->
+      <div class="section-title">Household Status</div>
+      <div class="form-group">
+        <label>Is this an indigent household? *</label>
+        <div class="radio-group">
+          <label>
+            <input type="radio" name="indigent" value="yes" required /> Yes – indigent household
+          </label>
+          <label>
+            <input type="radio" name="indigent" value="no" required /> No – standard household
+          </label>
+        </div>
+      </div>
+
+      <button type="submit">Calculate Bill & Submit</button>
+    </form>
+
+    <div id="confirmation">
+      ✅ Your meter reading has been submitted successfully!
+    </div>
+
+    <!-- Bill results rendered by waterBill.js -->
+    <div id="billResult">
+      <h2>💧 Water Bill Breakdown</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Tier</th>
+            <th>Consumed (kL)</th>
+            <th>Rate / kL</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody id="billBody"></tbody>
+        <tfoot>
+          <tr class="total-row">
+            <td colspan="3">TOTAL DUE</td>
+            <td id="billTotal"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- Load the water bill calculator -->
+  <script src="Water-Tarrifs.js"></script>
+
+  <script>
+    // Set today's date as default for reading date
+    document.getElementById('readingDate').valueAsDate = new Date();
+
+    document.getElementById('waterForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const form   = e.target;
+      const fields = form.querySelectorAll('[required]');
+      let   valid  = true;
+
+      // Validate text/number/email/tel inputs
+      fields.forEach(field => {
+        if (field.type === 'radio') return; // handled separately
+        field.style.borderColor = '';
+        if (!field.value.trim() || !field.checkValidity()) {
+          field.style.borderColor = '#e53935';
+          valid = false;
+        }
+      });
+
+      // Validate radio group
+      const indigentChoice = form.querySelector('input[name="indigent"]:checked');
+      if (!indigentChoice) {
+        valid = false;
+        alert('Please indicate whether this is an indigent household.');
+        return;
+      }
+
+      if (!valid) {
+        alert('Please fill in all required fields correctly.');
+        return;
+      }
+
+      // ── Consumption calculation ────────────────────────────────
+      const currentReading  = parseFloat(form.currentReading.value);
+      const previousReading = parseFloat(form.previousReading.value);
+      const consumptionKL   = currentReading - previousReading;
+
+      if (consumptionKL < 0) {
+        alert('Current reading cannot be less than the previous reading.');
+        return;
+      }
+
+      const isIndigent = indigentChoice.value === 'yes';
+
+      // ── Call waterBill.js ──────────────────────────────────────
+      const { breakdown, totalRands } = calculateWaterBill(consumptionKL, isIndigent);
+
+      // ── Populate bill table ────────────────────────────────────
+      const tbody = document.getElementById('billBody');
+      tbody.innerHTML = '';
+      breakdown.forEach(row => {
+        const tr = document.createElement('tr');
+        if (row.free) tr.classList.add('free');
+        tr.innerHTML =
+          `<td>${row.tier}</td>` +
+          `<td>${row.consumed.toFixed(3)} kL</td>` +
+          `<td>R ${row.ratePerKL.toFixed(2)}</td>` +
+          `<td>${row.free ? 'FREE' : formatRands(row.cost)}</td>`;
+        tbody.appendChild(tr);
+      });
+      document.getElementById('billTotal').textContent = formatRands(totalRands);
+
+      // ── Build full data object ─────────────────────────────────
+      const data = {
+        firstName:       form.firstName.value.trim(),
+        surname:         form.surname.value.trim(),
+        address:         form.address.value.trim(),
+        phone:           form.phone.value.trim(),
+        email:           form.email.value.trim(),
+        currentReading,
+        previousReading,
+        consumptionKL:   consumptionKL.toFixed(3),
+        meterNumber:     form.meterNumber.value.trim(),
+        readingDate:     form.readingDate.value,
+        isIndigent,
+        totalBill:       formatRands(totalRands),
+      };
+      console.log('Submitted data:', data);
+
+      // ── Show results ───────────────────────────────────────────
+      form.style.display = 'none';
+      document.getElementById('confirmation').style.display = 'block';
+      document.getElementById('billResult').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
